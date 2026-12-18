@@ -1,0 +1,56 @@
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background-color: #262626;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: min(100%, 90vmin);
+  aspect-ratio: 1;
+}
+
+.square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid black;
+}
+
+.square.light {
+  background-color: #f0d9b5;
+}
+
+.square.dark {
+  background-color: #b58863;
+}
+
+/* square coordinate */
+.square::before {
+  content: attr(data-square);
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  pointer-events: none;
+  user-select: none;
+}
+
+.piece {
+  width: 90%;
+  height: 90%;
+  cursor: pointer;
+  object-fit: contain;
+}
