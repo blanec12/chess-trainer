@@ -14,7 +14,7 @@ const bishopDirections: Direction[] = [
   [-1, 1], // Up-left
   [1, 1], // Up-right
   [-1, -1], // Down-left
-  [-1, 1], // Down-right
+  [1, -1], // Down-right
 ];
 
 const queenDirections: Direction[] = [...rookDirections, ...bishopDirections];
