@@ -17,4 +17,10 @@ export type PiecePlacement = Partial<Record<Square, Piece>>;
 
 export type Position = {
   pieces: PiecePlacement;
+  activeColor: Color;
+};
+
+export type Move = {
+  from: Square;
+  to: Square;
 };

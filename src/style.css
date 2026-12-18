@@ -32,8 +32,16 @@ body {
   background-color: #f0d9b5;
 }
 
+.square.light.selected {
+  background-color: #d98b78;
+}
+
 .square.dark {
   background-color: #b58863;
+}
+
+.square.dark.selected {
+  background-color: #bf6855;
 }
 
 /* square coordinate */
@@ -46,6 +54,30 @@ body {
   font-weight: bold;
   pointer-events: none;
   user-select: none;
+}
+
+.square.move-hint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+.square.move-hint:has(.piece)::after {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle closest-side,
+    transparent 82%,
+    rgba(0, 0, 0, 0.2) 83%,
+    rgba(0, 0, 0, 0.2) 100%,
+    transparent 100%
+  );
 }
 
 .piece {

@@ -1,4 +1,4 @@
-import type { Color, Square, Position } from "./types";
+import type { Color, Square, Position, Move } from "./types";
 
 const files = ["a", "b", "c", "d", "e", "f", "g", "h"];
 const ranks = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -38,5 +38,27 @@ export function renderPieces(position: Position): void {
       pieceElement.classList.add("piece");
       square.appendChild(pieceElement);
     }
+  });
+}
+
+export function renderSelection(selectedSquare: Square | null): void {
+  const squares = document.querySelectorAll<HTMLElement>("#board .square");
+
+  squares.forEach((square) => {
+    square.classList.toggle(
+      "selected",
+      square.dataset.square === selectedSquare,
+    );
+  });
+}
+
+export function renderMoveHints(moves: Move[]): void {
+  const squares = document.querySelectorAll<HTMLElement>("#board .square");
+
+  squares.forEach((square) => {
+    const coordinate = square.dataset.square as Square;
+    const isDestination = moves.some((move) => move.to === coordinate);
+
+    square.classList.toggle("move-hint", isDestination);
   });
 }

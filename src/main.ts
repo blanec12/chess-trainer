@@ -1,11 +1,17 @@
 import "./style.css";
-import type { Position } from "./types";
-import { renderBoard, renderPieces } from "./render";
-//const app = document.querySelector<HTMLDivElement>("#app");
+import type { Position, Square } from "./types";
+import {
+  renderBoard,
+  renderPieces,
+  renderSelection,
+  renderMoveHints,
+} from "./render";
+import { bindBoardEvents } from "./boardEvents";
+import { generateMoves, makeMove } from "./moves";
 
-renderBoard("white");
+let selectedSquare: Square | null = null;
 
-const startingPosition: Position = {
+const position: Position = {
   pieces: {
     a1: { type: "rook", color: "white" },
     b1: { type: "knight", color: "white" },
@@ -19,14 +25,14 @@ const startingPosition: Position = {
     b2: { type: "pawn", color: "white" },
     c2: { type: "pawn", color: "white" },
     d2: { type: "pawn", color: "white" },
-    e4: { type: "pawn", color: "white" },
+    e2: { type: "pawn", color: "white" },
     f2: { type: "pawn", color: "white" },
     g2: { type: "pawn", color: "white" },
     h2: { type: "pawn", color: "white" },
     a7: { type: "pawn", color: "black" },
     b7: { type: "pawn", color: "black" },
     c7: { type: "pawn", color: "black" },
-    d5: { type: "pawn", color: "black" },
+    d7: { type: "pawn", color: "black" },
     e7: { type: "pawn", color: "black" },
     f7: { type: "pawn", color: "black" },
     g7: { type: "pawn", color: "black" },
@@ -40,6 +46,35 @@ const startingPosition: Position = {
     g8: { type: "knight", color: "black" },
     h8: { type: "rook", color: "black" },
   },
+  activeColor: "white",
 };
 
-renderPieces(startingPosition);
+renderBoard(position.activeColor);
+
+renderPieces(position);
+
+bindBoardEvents((square) => {
+  const piece = position.pieces[square];
+
+  if (selectedSquare === square) {
+    selectedSquare = null;
+  } else if (piece?.color === position.activeColor) {
+    selectedSquare = square;
+  } else if (selectedSquare != null) {
+    const move = {
+      from: selectedSquare,
+      to: square,
+    };
+
+    if (makeMove(position, move)) {
+      selectedSquare = null;
+      renderPieces(position);
+    }
+  }
+
+  renderSelection(selectedSquare);
+
+  const moves = selectedSquare ? generateMoves(position, selectedSquare) : [];
+
+  renderMoveHints(moves);
+});
